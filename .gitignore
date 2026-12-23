@@ -1,7 +1,5 @@
-# local test output (the grader regenerates /output itself)
+# local build artifacts — never committed
 out/
-# node
 node_modules/
-# local bundle artifact (regenerated per submit; not part of the entry source)
 transcripts.tar.gz
-*.tar.gz
+*.log

@@ -1,1 +1,7 @@
-{"type": "module"}
+{
+  "name": "velox-neon-kart-gp",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "VELOX - Neon Kart GP: an original top-down kart racer for the make.fun bounty best-kart-racer-game-20261222-1600"
+}

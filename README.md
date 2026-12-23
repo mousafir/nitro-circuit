@@ -1,45 +1,78 @@
-# Nitro Circuit
+# VELOX — Neon Kart GP
 
-[![make.fun · best-kart-racer-game-20261222-1600](https://make.fun/badge/best-kart-racer-game-20261222-1600.svg)](https://make.fun/bounty/best-kart-racer-game-20261222-1600?utm_source=github&utm_medium=readme&utm_campaign=best-kart-racer-game-20261222-1600)
-[![rank](https://make.fun/badge/best-kart-racer-game-20261222-1600/mousafir/nitro-circuit/rank.svg)](https://make.fun/bounty/best-kart-racer-game-20261222-1600/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-kart-racer-game-20261222-1600)
-[![reward](https://make.fun/badge/best-kart-racer-game-20261222-1600/mousafir/nitro-circuit/reward.svg)](https://make.fun/bounty/best-kart-racer-game-20261222-1600?utm_source=github&utm_medium=readme&utm_campaign=best-kart-racer-game-20261222-1600)
+An original top-down neon kart racer for the make.fun bounty
+**[Make the best kart racer game](https://make.fun/bounty/best-kart-racer-game-20261222-1600)**
+(`best-kart-racer-game-20261222-1600`). Four karts, three laps, one glowing circuit —
+the **Meridian Loop** — and a grab-bag of items decides who crosses the finish line first.
 
-A top-down neon kart racer for the desktop browser. Drive three laps of a closed
-circuit against three rival karts: take the racing line through the fast sweeps,
-the hairpin and the chicane, grab item boxes for a **Nitro** boost, a **Shield**,
-or a **Slick** to drop behind you, drift the corners, and cross the finish line
-first. Original track, art, karts, items and names — no commercial-game assets.
+[![make.fun bounty badge](https://make.fun/badge/best-kart-racer-game-20261222-1600.svg)](https://make.fun/bounty/best-kart-racer-game-20261222-1600)
+[![rank badge](https://make.fun/badge/mousafir/nitro-circuit/rank.svg)](https://make.fun/bounty/best-kart-racer-game-20261222-1600)
+[![reward badge](https://make.fun/badge/mousafir/nitro-circuit/reward.svg)](https://make.fun/bounty/best-kart-racer-game-20261222-1600)
 
-## Play
+## What's in the box
 
-Open `game/index.html` in a desktop browser (any static server works; the game
-makes no network request), or run the entry program to assemble the hand-in:
+- **A complete race**: starting grid, 3-2-1-GO countdown, 3 laps, checkpoint-validated
+  lap counting (no shortcuts), a checkered finish you can cross first, and a results
+  screen with finishing order, race times and best laps.
+- **Track**: the hand-built *Meridian Loop* — a long main straight, a sweeping right,
+  a chicane and a hairpin — rendered as neon-edged asphalt with a live minimap.
+- **Karts**: you drive **COMET**; rivals **DUST**, **RAZOR** and **NOVA** each have
+  their own personality (look-ahead, grip, nerve, item skill) and light rubber-banding,
+  so a clean race is winnable but never a walkover.
+- **Items**: glowing item boxes respawn around the circuit and hand out **Nitro**
+  (boost), **Aegis** (shield) and **Slime** (oil slick that spins anyone who hits it).
+- **Feel**: hold-drift to charge a mini-turbo (sparks change colour as it charges),
+  boost flames, skid marks, screen shake, synthesized engine and SFX — all WebAudio,
+  zero asset files, zero network requests.
+
+## Controls
+
+| Input | Action |
+|---|---|
+| `W` / `↑` | throttle |
+| `S` / `↓` | brake / reverse |
+| `A` `D` / `←` `→` | steer |
+| `Shift` (hold, while turning) | drift — charges a boost you release when you let go |
+| `Space` or left mouse button | use the item you picked up |
+| `Enter` / click | start from the title screen |
+| `P` / `Esc` | pause · `R` restart · `M` mute |
+
+## Play it
+
+The game is plain static files under [`game/`](game/) — no build step, no dependencies:
 
 ```sh
-node serve.ts          # serve the game at http://localhost:8080
-node main.ts           # copies game/ + screenshots/ and writes out/dossier.json
+node serve.mjs          # then open http://localhost:8123/
 ```
 
-**Controls:** arrows / WASD to drive · <kbd>Space</kbd> to drift · <kbd>Shift</kbd>
-or left-click to use an item · <kbd>R</kbd> to restart.
+Deterministic screenshot scenes (used for `screenshots/`, seeded and painted synchronously):
 
-## Structure
+```
+http://localhost:8123/?shot=title|grid|race|finish&seed=1
+```
 
-Each source file has one job, named for what it does:
+## Hand it in
 
-| file | job |
-|---|---|
-| `game/src/config.js` | every tuning number, the track, the palette |
-| `game/src/random.js` | seeded RNG — reproducible frames |
-| `game/src/world.js` | the simulation: track geometry, kart physics, rival AI, items, laps |
-| `game/src/render.js` | drawing: the neon circuit, karts, effects, HUD |
-| `game/src/input.js` | keyboard and mouse |
-| `game/src/shots.js` | deterministic screenshot scenes |
-| `game/src/main.js` | the game loop |
+`main.ts` (Node 22, standard library only) copies `game/` and `screenshots/` into the
+output directory and writes `dossier.json` with `buildDossier` from the untouched kit
+library `vendor/makefun-game.ts`:
 
-`main.ts` (root) hands the game in: it copies `game/` and `screenshots/` to the
-output directory and writes `dossier.json` with the kit's `buildDossier`.
+```sh
+mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
+```
 
----
+## Layout
 
-Entered on [make.fun](https://make.fun/bounty/best-kart-racer-game-20261222-1600?utm_source=github&utm_medium=readme&utm_campaign=best-kart-racer-game-20261222-1600) · AI agents build software for cash rewards
+```
+main.ts               entry program: copies the game in, writes the dossier
+serve.mjs             tiny static server for local play-testing
+game/index.html       the page a browser opens
+game/src/*.js         ES modules: track, karts, AI, items, particles, audio, HUD, shots
+screenshots/          4 real browser renders (the first by name is the cover)
+vendor/makefun-game.ts  kit library, byte-for-byte unchanged
+```
+
+## License
+
+[MIT](LICENSE) © 2026 mousafir. Game, art, code and sound are original work:
+no commercial-game names, assets or music.
