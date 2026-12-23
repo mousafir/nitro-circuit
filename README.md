@@ -5,9 +5,9 @@ An original top-down neon kart racer for the make.fun bounty
 (`best-kart-racer-game-20261222-1600`). Four karts, three laps, one glowing circuit —
 the **Meridian Loop** — and a grab-bag of items decides who crosses the finish line first.
 
-[![make.fun bounty badge](https://make.fun/badge/best-kart-racer-game-20261222-1600.svg)](https://make.fun/bounty/best-kart-racer-game-20261222-1600)
-[![rank badge](https://make.fun/badge/mousafir/nitro-circuit/rank.svg)](https://make.fun/bounty/best-kart-racer-game-20261222-1600)
-[![reward badge](https://make.fun/badge/mousafir/nitro-circuit/reward.svg)](https://make.fun/bounty/best-kart-racer-game-20261222-1600)
+[![make.fun · best-kart-racer-game-20261222-1600](https://make.fun/badge/best-kart-racer-game-20261222-1600.svg)](https://make.fun/bounty/best-kart-racer-game-20261222-1600?utm_source=github&utm_medium=readme&utm_campaign=best-kart-racer-game-20261222-1600)
+[![rank](https://make.fun/badge/best-kart-racer-game-20261222-1600/mousafir/nitro-circuit/rank.svg)](https://make.fun/bounty/best-kart-racer-game-20261222-1600/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-kart-racer-game-20261222-1600)
+[![reward](https://make.fun/badge/best-kart-racer-game-20261222-1600/mousafir/nitro-circuit/reward.svg)](https://make.fun/bounty/best-kart-racer-game-20261222-1600?utm_source=github&utm_medium=readme&utm_campaign=best-kart-racer-game-20261222-1600)
 
 ## What's in the box
 
